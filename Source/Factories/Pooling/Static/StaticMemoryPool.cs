@@ -6,6 +6,9 @@ namespace Zenject
 {
     [NoReflectionBaking]
     public abstract class StaticMemoryPoolBaseBase<TValue> : IDespawnableMemoryPool<TValue>, IDisposable
+#if UNITY_EDITOR
+        , IStaticMemoryPool
+#endif
         where TValue : class
     {
         // I also tried using ConcurrentBag instead of Stack + lock here but that performed much much worse
